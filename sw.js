@@ -1,4 +1,4 @@
-const CACHE = 'clock14-home-' + ("2026-12-09 00:10");
+const CACHE = 'clock14-home-' + ("2026-12-09 06:11");
 const ASSETS = [
   './',
   './index.html',

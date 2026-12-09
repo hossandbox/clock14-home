@@ -594,6 +594,24 @@ body {
   overflow-wrap: break-word;
 }
 
+.pair-code {
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
+}
+
+.pair-check {
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
+}
+
 .about-actions {
   display: flex;
   flex-direction: column;
