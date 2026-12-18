@@ -1,7 +1,7 @@
 {
-  "name": "Clock 14 Home",
-  "short_name": "Home",
-  "description": "Read-only personal digest for Meta Ray-Ban Display glasses.",
+  "name": "Meta Home",
+  "short_name": "Meta Home",
+  "description": "Meta Home — read-only personal digest for Meta Ray-Ban Display glasses.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
