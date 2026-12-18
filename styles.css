@@ -1,11 +1,11 @@
 /* Meta Home — additive optics; one focal item, supporting text >= 28px.
    All surfaces transparent except the small status pill. No motion effects. */
 :root {
-  --fg: #fff;
-  --fg2: #b8bec7;
+  --fg: #00ff55;
+  --fg2: #00be3f;
   --accent: #ffc879;
   --error: #ff8579;
-  --rule: #626973;
+  --rule: #006923;
   --pill-bg: #1e1e1e;
 }
 html[data-night="1"] {
