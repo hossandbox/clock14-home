@@ -12,6 +12,37 @@
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
+  <script>
+    // Synchronous, before #root/app: measure a raw 100px line, never our compensated text.
+    (() => {
+      const root = document.documentElement;
+      function measureTextScale() {
+        const probe = document.createElement('div');
+        probe.setAttribute('aria-hidden', 'true');
+        probe.dataset.textScaleProbe = '';
+        probe.textContent = 'Hg';
+        probe.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;width:max-content;height:auto;min-height:0;max-height:none;margin:0;padding:0;border:0;font:100px/1 system-ui;white-space:nowrap;';
+        let factor = 1;
+        try {
+          document.body.appendChild(probe);
+          const measured = probe.getBoundingClientRect().height / 100;
+          if (Number.isFinite(measured) && measured > 0) {
+            factor = Math.max(0.5, Math.min(3, measured));
+            if (Math.abs(factor - 1) < 0.005) factor = 1;
+          }
+        } finally {
+          probe.remove();
+        }
+        const value = String(factor);
+        if (root.style.getPropertyValue('--ts') !== value) root.style.setProperty('--ts', value);
+      }
+      measureTextScale();
+      window.addEventListener('pageshow', measureTextScale);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') measureTextScale();
+      });
+    })();
+  </script>
   <div id="root"></div>
   <script type="module" src="./app.js"></script>
 </body>
