@@ -9,8 +9,8 @@
   --pill-bg: #1e1e1e;
 }
 html[data-night="1"] {
-  --fg: #c8c8c8;
-  --fg2: #a5aab2;
+  --fg: #009933;
+  --fg2: #007226;
   --pill-bg: #161616;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
